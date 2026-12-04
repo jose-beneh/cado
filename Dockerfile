@@ -36,7 +36,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     librdkafka1 \
     && rm -rf /var/lib/apt/lists/*
 
-
+/
 WORKDIR /app
 
 
@@ -45,6 +45,9 @@ COPY --from=builder /build/wheels /wheels
 RUN pip install --no-index --find-links=/wheels /wheels/* && rm -rf /wheels
 RUN pip install --no-cache-dir confluent-kafka neo4j drain3 opentelemetry-proto
 
+# Instala o PyTorch (versão leve para CPU)
+RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
+
 
 # Incorporação estática dos scripts conforme padrão de design
 COPY database.py .
@@ -52,11 +55,16 @@ COPY drain3.ini .
 COPY log_consumer.py .
 COPY trace_consumer.py .
 COPY hst_multimodal_detector.py .
-COPY anomaly_persister.py .
+COPY graph_anomaly_persister.py .
 COPY candidate_extractor.py . 
 COPY causal_scm_engine.py . 
-COPY evidential_gating_optimizer.py .
-COPY agentic_remediation_engine.py .
+#COPY confidence_estimator.py .
+#COPY decision_core_optimizer.py .
+#COPY cognitive_safety_gate.py .
+#COPY feedback_lambda_updater.py .
+#COPY evidential_gating_optimizer.py .
+#COPY agentic_remediation_engine.py .
+#COPY train_edl_model.py .
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1

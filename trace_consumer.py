@@ -134,8 +134,8 @@ CALL (item) {
          split(toString(item.componente_id), '@')[0] AS srv_nome,
          'hadoop-CADO' AS cl_nome
 
-    MERGE (cl:Cluster {nome: cl_nome})
-    MERGE (srv:Servico {id: srv_nome})
+    MERGE (cl:cluster {nome: cl_nome})
+    MERGE (srv:servico {id: srv_nome})
     MERGE (srv)-[:PERTENCE_AO]->(cl)
 
     WITH item, srv
@@ -296,8 +296,9 @@ try:
                             task_status = "SUCCESS" if status_code_otel == 1 else "RUNNING"
                             if status_code_otel == 2:
                                 task_status = "FAILED"
-                                if error_type == "None":
-                                    error_type = "OTel_Execution_Error"
+
+                            if error_type == "None":
+                                error_type = "OTel_Execution_Error"
 
                             trace_id_hex = span.trace_id.hex()
 
