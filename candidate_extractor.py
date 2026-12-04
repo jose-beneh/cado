@@ -227,10 +227,10 @@ try:
                 consumer.commit(message=msg, asynchronous=False)
                 print(f"[FASE 5 SUCESSO] Dados HISTÓRICOS REAIS consolidados para o SCM do componente: {comp_id}.")
                 sys.stdout.flush()
-            except Exception as e:
-                print(f"[FASE 5 ERRO] Falha crítica no pipeline de extração e I/O: {e}")
-                sys.stdout.flush()
-            except KeyboardInterrupt:
-                print("\n[AVISO] Interrupção manual solicitada pelo operador.")
-            finally:
-                consumer.close()
+        except Exception as e:
+            print(f"[FASE 5 ERRO] Falha crítica no pipeline de extração e I/O: {e}")
+            sys.stdout.flush()
+except KeyboardInterrupt:
+    print("\n[AVISO] Interrupção manual solicitada pelo operador.")
+finally:
+    consumer.close()
